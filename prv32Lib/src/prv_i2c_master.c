@@ -171,7 +171,7 @@ void I2C0_SetDataBuffer(void *buffer, size_t bufferSize)
 {
     if (I2C0_Directory.bufferFree)
     {
-        I2C0_Directory.data_prt = buffer;
+        I2C0_Directory.data_prt = ( uint8_t * ) buffer;
         I2C0_Directory.data_length = bufferSize;
         I2C0_Directory.bufferFree = false;
     }

@@ -56,18 +56,7 @@ void Serial_Initialize(const uint32_t bd)
 }
 
 /**
- * @brief *INTERNAL* API to send characters using Serial Interface. This function is called from the printf function to
- * print formatted strings.
- *
- * @param character character to be printed.
- */
-void _putchar(char character)
-{
-    UART_TXBlocking(URT1, character, &serConfig);
-}
-
-/**
- * @brief Reading a char from the serial buffer.
+ * @brief API to read a char from the serial buffer.
  *
  * @param dest                Location to store the char. 
  * @return UART_BUFF_STATUS_t Status of the operation. Refer to enum UART_BUFF_STATUS_t.
@@ -75,6 +64,16 @@ void _putchar(char character)
 UART_BUFF_STATUS_t Serial_read(uint8_t *dest)
 {
     return UART_readByte(dest, &serConfig);
+}
+
+/**
+ * @brief API to write a char to the serial interface.
+ *
+ * @param data character to be printed.
+ */
+void Serial_write(uint8_t data)
+{
+    UART_TXBlocking(URT1, data, &serConfig);
 }
 
 /**
@@ -86,6 +85,19 @@ UART_BUFF_STATUS_t Serial_read(uint8_t *dest)
 bool Serial_isAvailable()
 {
     return UART_isAvailable(&serConfig);
+}
+
+/*************************************************************/
+
+/**
+ * @brief *INTERNAL* API to send characters using Serial Interface. This function is called from the printf function to
+ * print formatted strings.
+ *
+ * @param character character to be printed.
+ */
+void _putchar(char character)
+{
+    UART_TXBlocking(URT1, character, &serConfig);
 }
 
 /**

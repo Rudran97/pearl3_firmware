@@ -181,7 +181,7 @@ static void SPI_FullDuplexMode(SPI_CONFIG_t *config)
  */
 static void SPI_SetDataBuffer(void *buffer1, void *buffer2, size_t bufferSize, SPI_CONFIG_t *config)
 {
-    config->data_ptr1 = buffer1;
-    config->data_ptr2 = buffer2;
+    config->data_ptr1 = ( uint8_t * ) buffer1;
+    config->data_ptr2 = ( uint8_t * ) buffer2;
     config->data_length = bufferSize;
 }

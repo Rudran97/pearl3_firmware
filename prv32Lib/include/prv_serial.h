@@ -31,12 +31,19 @@
 void Serial_Initialize(const uint32_t bd);
 
 /**
- * @brief Reading a char from the serial buffer.
+ * @brief API to read a char from the serial buffer.
  *
  * @param dest                Location to store the char. 
  * @return UART_BUFF_STATUS_t Status of the operation. Refer to enum UART_BUFF_STATUS_t.
  */
 UART_BUFF_STATUS_t Serial_read(uint8_t *dest);
+
+/**
+ * @brief API to write a char to the serial interface.
+ *
+ * @param data character to be printed.
+ */
+void Serial_write(uint8_t data);
 
 /**
  * @brief API to check if data is present in the serial buffer. 
