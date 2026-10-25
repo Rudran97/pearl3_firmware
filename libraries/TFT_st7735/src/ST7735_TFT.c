@@ -607,6 +607,11 @@ int16_t Color565(int16_t r, int16_t g, int16_t b){
   return ((r & 0xF8) << 8) | ((g & 0xFC) << 3) | (b >> 3);
 }
 
+int16_t colorRGBto16bit(int16_t r, int16_t g, int16_t b)
+{
+  return Color565(r, g, b);
+}
+
 
 void pushColor(uint16_t color){
   uint8_t hi, lo;

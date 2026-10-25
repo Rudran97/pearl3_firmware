@@ -153,6 +153,7 @@ void fillRect(uint8_t x, uint8_t y, uint8_t w, uint8_t h, uint16_t color);
 void invertDisplay(bool i); 
 void NormalDisplay(void);
 void pushColor(uint16_t color);
+int16_t colorRGBto16bit(int16_t r, int16_t g, int16_t b);
 
 //Scroll 
 #if defined TFT_ENABLE_SCROLL
