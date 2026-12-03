@@ -1,4 +1,6 @@
 // This game is a rework of https://github.com/tsoding/ping-pong-love-remastered/blob/main/main.tl#L168
+// Note: This game is a proof of concept and the current implementation is incomplete. Only the bottom
+// paddle works for now.
 
 #include <stdlib.h>
 #include "prv_gpio.h"
@@ -40,9 +42,9 @@
 #define BOTTOM_PADDLE_LENGTH      PADDLE_LENGTH
 
 #define SCORE_TOP_X               tft_width - 5*BALL_SIZE
-#define SCORE_TOP_Y               tft_height/2 - 2*BALL_SIZE
+#define SCORE_TOP_Y               tft_height / 2 - 2*BALL_SIZE
 #define SCORE_BOTTOM_X            tft_width - 5*BALL_SIZE
-#define SCORE_BOTTOM_Y            tft_height/2 + 5*BALL_SIZE
+#define SCORE_BOTTOM_Y            tft_height / 2 + 5*BALL_SIZE
 
 float ball_speed_x = BALL_SPEED;
 float ball_speed_y = BALL_SPEED;
@@ -96,13 +98,15 @@ static void initHW(void)
     DDRB &= ~ ((1 << PIN_TFT_RST) | (1 << PIN_TFT_DC));
 
     GPIO_CONFIG_t btn_left_config = {
-        .gpio_mode = GPIO_MODE_INPUT_TRISTATE
+        .gpio_mode = GPIO_MODE_INPUT_TRISTATE,
+        .init_output_level = GPIO_OUTPUT_LEVEL_HIGH
     };
 
     GPIO_Init(GPIO_PORTA, BTN_LEFT, &btn_left_config);
 
     GPIO_CONFIG_t btn_right_config = {
-        .gpio_mode = GPIO_MODE_INPUT_TRISTATE
+        .gpio_mode = GPIO_MODE_INPUT_TRISTATE,
+        .init_output_level = GPIO_OUTPUT_LEVEL_HIGH
     };
 
     GPIO_Init(GPIO_PORTA, BTN_RIGHT, &btn_right_config);
@@ -124,11 +128,11 @@ static void initGame(void)
     ball_y  = ( float ) BALL_Y_START;
     ball_dy = -1;
 
-    paddle_top_x     = tft_width/2.0 - TOP_PADDLE_LENGTH / 2.0;
+    paddle_top_x     = tft_width / 2.0 - TOP_PADDLE_LENGTH / 2.0;
     paddle_top_y     = PADDLE_PADDING;
     old_paddle_top_x = paddle_top_x;
 
-    paddle_bottom_x     = tft_width/2.0 - BOTTOM_PADDLE_LENGTH / 2.0;
+    paddle_bottom_x     = tft_width / 2.0 - BOTTOM_PADDLE_LENGTH / 2.0;
     paddle_bottom_y     = tft_height - BOTTOM_PADDLE_THICKNESS - PADDLE_PADDING;
     old_paddle_bottom_x = paddle_bottom_x;
 
@@ -141,7 +145,7 @@ static void initGame(void)
     fillScreen(BG_COLOR); 
 
     // Draw net
-    drawLine(0, tft_height/2, tft_width, tft_height/2, ST7735_WHITE);
+    drawLine(0, tft_height / 2, tft_width, tft_height / 2, ST7735_WHITE);
 
     // Draw ball
     fillRect(ball_x, ball_y, BALL_SIZE, BALL_SIZE, ST7735_WHITE);
@@ -170,16 +174,16 @@ static inline void updateGame()
     else if (ball_ny < 0) // Collision with top border: Player bottom scored
     {
         score_bottom = (score_bottom + 1) % 10;
-        ball_x       = (tft_width - rand() % tft_width) - BALL_SIZE / 2.0;
-        ball_y       = tft_height/2.0 - BALL_SIZE / 2.0;
+        ball_x       = (tft_width - rand() % (tft_width / 2)) - BALL_SIZE;
+        ball_y       = tft_height / 2.0 - BALL_SIZE / 2.0;
         ball_dx      = (rand() % 2 == 0) ? 1 : -1;
         ball_dy      = 1;
     }
     else if (ball_ny + BALL_SIZE >= tft_height) // Collision with bottom border: Player top scored
     {
         score_top = (score_top + 1) % 10;
-        ball_x    = (tft_width - rand() % tft_width) - BALL_SIZE / 2.0;
-        ball_y    = tft_height/2.0 - BALL_SIZE / 2.0;
+        ball_x    = (tft_width - rand() % (tft_width / 2)) - BALL_SIZE;
+        ball_y    = tft_height / 2.0 - BALL_SIZE / 2.0;
         ball_dx   = (rand() % 2 == 0) ? 1 : -1;
         ball_dy   = -1;
     }
@@ -240,7 +244,7 @@ static inline void updateGame()
     }
 
     // Re-draw net
-    drawLine(0, tft_height/2, tft_width, tft_height/2, ST7735_WHITE);
+    drawLine(0, tft_height / 2, tft_width, tft_height / 2, ST7735_WHITE);
 
     // Re-draw paddles
     if (old_paddle_top_x != paddle_top_x)
@@ -271,12 +275,12 @@ static inline void updateGame()
 
 inline bool isLeftPressed()
 {
-    return (GPIO_GetInput(GPIO_PORTA, BTN_LEFT) == 0);
+    return (GPIO_GetInput(GPIO_PORTA, BTN_LEFT) == GPIO_INPUT_STATE_LOW);
 }
 
 inline bool isRightPressed()
 {
-    return (GPIO_GetInput(GPIO_PORTA, BTN_RIGHT) == 0);
+    return (GPIO_GetInput(GPIO_PORTA, BTN_RIGHT) == GPIO_INPUT_STATE_LOW);
 }
 
 bool isCollision(float x1, float y1, float w1, float h1, float x2, float y2, float w2, float h2)
