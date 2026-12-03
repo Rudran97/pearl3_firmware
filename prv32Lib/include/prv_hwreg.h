@@ -1724,16 +1724,6 @@ typedef union
     };
     struct
     {
-        uint8_t : 6;
-        uint8_t IC0SPIN0 : 1;
-        uint8_t IC0SPIN1 : 1;
-        uint8_t IC0PPIN0 : 1;
-        uint8_t IC0PPIN1 : 1;
-        uint8_t : 2;
-        uint32_t : 20;
-    };
-    struct
-    {
         uint8_t TIC0ON : 1;
         uint8_t : 1;
         uint8_t IC0SPOL : 1;
@@ -1765,16 +1755,8 @@ typedef union
 #define _T4CON_T4SET_MASK 0x20
 #define _T4CON_IC0SPIN_POSN 0x6
 #define _T4CON_IC0SPIN_MASK 0xc0
-#define _T4CON_IC0SPIN0_POSN 0x6
-#define _T4CON_IC0SPIN0_MASK 0x40
-#define _T4CON_IC0SPIN1_POSN 0x7
-#define _T4CON_IC0SPIN1_MASK 0x80
 #define _T4CON_IC0PPIN_POSN 0x8
 #define _T4CON_IC0PPIN_MASK 0x300
-#define _T4CON_IC0PPIN0_POSN 0x8
-#define _T4CON_IC0PPIN0_MASK 0x100
-#define _T4CON_IC0PPIN1_POSN 0x9
-#define _T4CON_IC0PPIN1_MASK 0x200
 #define _T4CON_T4CLRF_POSN 0xa
 #define _T4CON_T4CLRF_MASK 0x400
 #define _T4CON_TIC0CLRF_POSN 0xb
@@ -1883,16 +1865,8 @@ typedef union
 #define _T5CON_T5SET_MASK 0x20
 #define _T5CON_IC1SPIN_POSN 0x6
 #define _T5CON_IC1SPIN_MASK 0xc0
-#define _T5CON_IC1SPIN0_POSN 0x6
-#define _T5CON_IC1SPIN0_MASK 0x40
-#define _T5CON_IC1SPIN1_POSN 0x7
-#define _T5CON_IC1SPIN1_MASK 0x80
 #define _T5CON_IC1PPIN_POSN 0x8
 #define _T5CON_IC1PPIN_MASK 0x300
-#define _T5CON_IC1PPIN0_POSN 0x8
-#define _T5CON_IC1PPIN0_MASK 0x100
-#define _T5CON_IC1PPIN1_POSN 0x9
-#define _T5CON_IC1PPIN1_MASK 0x200
 #define _T5CON_T5CLRF_POSN 0xa
 #define _T5CON_T5CLRF_MASK 0x400
 #define _T5CON_TIC1CLRF_POSN 0xb
@@ -2032,16 +2006,8 @@ typedef union
 #define _ICT_TCON_TSET_MASK 0x20
 #define _ICT_TCON_ICSPIN_POSN 0x6
 #define _ICT_TCON_ICSPIN_MASK 0xc0
-#define _ICT_TCON_ICSPIN0_POSN 0x6
-#define _ICT_TCON_ICSPIN0_MASK 0x40
-#define _ICT_TCON_ICSPIN1_POSN 0x7
-#define _ICT_TCON_ICSPIN1_MASK 0x80
 #define _ICT_TCON_ICPPIN_POSN 0x8
 #define _ICT_TCON_ICPPIN_MASK 0x300
-#define _ICT_TCON_ICPPIN0_POSN 0x8
-#define _ICT_TCON_ICPPIN0_MASK 0x100
-#define _ICT_TCON_ICPPIN1_POSN 0x9
-#define _ICT_TCON_ICPPIN1_MASK 0x200
 #define _ICT_TCON_TCLRF_POSN 0xa
 #define _ICT_TCON_TCLRF_MASK 0x400
 #define _ICT_TCON_TICCLRF_POSN 0xb
@@ -2172,19 +2138,6 @@ typedef union
         uint8_t TXIF : 1;
         uint8_t RXIF : 1;
         uint8_t FERR : 1;
-        uint8_t TXPIN0 : 1;
-        uint8_t TXPIN1 : 1;
-        uint8_t TXPIN2 : 1;
-        uint8_t TXPIN3 : 1;
-        uint8_t RXPIN0 : 1;
-        uint8_t RXPIN1 : 1;
-        uint8_t RXPIN2 : 1;
-        uint8_t RXPIN3 : 1;
-        uint32_t : 18;
-    };
-    struct
-    {
-        uint8_t : 6;
         uint8_t TXPIN : 4;
         uint8_t RXPIN : 4;
         uint32_t : 18;
@@ -2206,24 +2159,8 @@ typedef union
 #define _URT0CON_FERR_MASK 0x20
 #define _URT0CON_TXPIN_POSN 0x6
 #define _URT0CON_TXPIN_MASK 0x3c0
-#define _URT0CON_TXPIN0_POSN 0x6
-#define _URT0CON_TXPIN0_MASK 0x40
-#define _URT0CON_TXPIN1_POSN 0x7
-#define _URT0CON_TXPIN1_MASK 0x80
-#define _URT0CON_TXPIN2_POSN 0x8
-#define _URT0CON_TXPIN2_MASK 0x100
-#define _URT0CON_TXPIN3_POSN 0x9
-#define _URT0CON_TXPIN3_MASK 0x200
 #define _URT0CON_RXPIN_POSN 0xa
 #define _URT0CON_RXPIN_MASK 0x3c00
-#define _URT0CON_RXPIN0_POSN 0xa
-#define _URT0CON_RXPIN0_MASK 0x400
-#define _URT0CON_RXPIN1_POSN 0xb
-#define _URT0CON_RXPIN1_MASK 0x800
-#define _URT0CON_RXPIN2_POSN 0xc
-#define _URT0CON_RXPIN2_MASK 0x1000
-#define _URT0CON_RXPIN3_POSN 0xd
-#define _URT0CON_RXPIN3_MASK 0x2000
 
 /* Uart0 Baud Rate Register */
 #define URT0BRG (*((volatile uint32_t *)&_URT0BRG_))
@@ -2300,19 +2237,6 @@ typedef union
         uint8_t TXIF : 1;
         uint8_t RXIF : 1;
         uint8_t FERR : 1;
-        uint8_t TXPIN0 : 1;
-        uint8_t TXPIN1 : 1;
-        uint8_t TXPIN2 : 1;
-        uint8_t TXPIN3 : 1;
-        uint8_t RXPIN0 : 1;
-        uint8_t RXPIN1 : 1;
-        uint8_t RXPIN2 : 1;
-        uint8_t RXPIN3 : 1;
-        uint32_t : 18;
-    };
-    struct
-    {
-        uint8_t : 6;
         uint8_t TXPIN : 4;
         uint8_t RXPIN : 4;
         uint32_t : 18;
@@ -2334,24 +2258,8 @@ typedef union
 #define _URT1CON_FERR_MASK 0x20
 #define _URT1CON_TXPIN_POSN 0x6
 #define _URT1CON_TXPIN_MASK 0x3c0
-#define _URT1CON_TXPIN0_POSN 0x6
-#define _URT1CON_TXPIN0_MASK 0x40
-#define _URT1CON_TXPIN1_POSN 0x7
-#define _URT1CON_TXPIN1_MASK 0x80
-#define _URT1CON_TXPIN2_POSN 0x8
-#define _URT1CON_TXPIN2_MASK 0x100
-#define _URT1CON_TXPIN3_POSN 0x9
-#define _URT1CON_TXPIN3_MASK 0x200
 #define _URT1CON_RXPIN_POSN 0xa
 #define _URT1CON_RXPIN_MASK 0x3c00
-#define _URT1CON_RXPIN0_POSN 0xa
-#define _URT1CON_RXPIN0_MASK 0x400
-#define _URT1CON_RXPIN1_POSN 0xb
-#define _URT1CON_RXPIN1_MASK 0x800
-#define _URT1CON_RXPIN2_POSN 0xc
-#define _URT1CON_RXPIN2_MASK 0x1000
-#define _URT1CON_RXPIN3_POSN 0xd
-#define _URT1CON_RXPIN3_MASK 0x2000
 
 /* Uart1 Baud Rate Register */
 #define URT1BRG (*((volatile uint32_t *)&_URT1BRG_))
@@ -2428,24 +2336,8 @@ typedef union
 #define _URTCON_FERR_MASK 0x20
 #define _URTCON_TXPIN_POSN 0x6
 #define _URTCON_TXPIN_MASK 0x3c0
-#define _URTCON_TXPIN0_POSN 0x6
-#define _URTCON_TXPIN0_MASK 0x40
-#define _URTCON_TXPIN1_POSN 0x7
-#define _URTCON_TXPIN1_MASK 0x80
-#define _URTCON_TXPIN2_POSN 0x8
-#define _URTCON_TXPIN2_MASK 0x100
-#define _URTCON_TXPIN3_POSN 0x9
-#define _URTCON_TXPIN3_MASK 0x200
 #define _URTCON_RXPIN_POSN 0xa
 #define _URTCON_RXPIN_MASK 0x3c00
-#define _URTCON_RXPIN0_POSN 0xa
-#define _URTCON_RXPIN0_MASK 0x400
-#define _URTCON_RXPIN1_POSN 0xb
-#define _URTCON_RXPIN1_MASK 0x800
-#define _URTCON_RXPIN2_POSN 0xc
-#define _URTCON_RXPIN2_MASK 0x1000
-#define _URTCON_RXPIN3_POSN 0xd
-#define _URTCON_RXPIN3_MASK 0x2000
 
 #define _URTTX_TXDATA_POSN 0x0
 #define _URTTX_TXDATA_MASK 0xff
@@ -2542,22 +2434,6 @@ typedef union
     uint32_t I2C0CON2reg;
     struct
     {
-        uint8_t SDAPIN0 : 1;
-        uint8_t SDAPIN1 : 1;
-        uint8_t SDAPIN2 : 1;
-        uint8_t SDAPIN3 : 1;
-        uint8_t SCLPIN0 : 1;
-        uint8_t SCLPIN1 : 1;
-        uint8_t SCLPIN2 : 1;
-        uint8_t SCLPIN3 : 1;
-        uint8_t SHTM0 : 1;
-        uint8_t SHTM1 : 1;
-        uint8_t SHTM2 : 1;
-        uint8_t SHTM3 : 1;
-        uint32_t : 20;
-    };
-    struct
-    {
         uint8_t SDAPIN : 4;
         uint8_t SCLPIN : 4;
         uint8_t SHTM : 4;
@@ -2568,34 +2444,10 @@ typedef union
 
 #define _I2C0CON2_SDAPIN_POSN 0x0
 #define _I2C0CON2_SDAPIN_MASK 0xf
-#define _I2C0CON2_SDAPIN0_POSN 0x0
-#define _I2C0CON2_SDAPIN0_MASK 0x1
-#define _I2C0CON2_SDAPIN1_POSN 0x1
-#define _I2C0CON2_SDAPIN1_MASK 0x2
-#define _I2C0CON2_SDAPIN2_POSN 0x2
-#define _I2C0CON2_SDAPIN2_MASK 0x4
-#define _I2C0CON2_SDAPIN3_POSN 0x3
-#define _I2C0CON2_SDAPIN3_MASK 0x8
 #define _I2C0CON2_SCLPIN_POSN 0x4
 #define _I2C0CON2_SCLPIN_MASK 0xf0
-#define _I2C0CON2_SCLPIN0_POSN 0x4
-#define _I2C0CON2_SCLPIN0_MASK 0x10
-#define _I2C0CON2_SCLPIN1_POSN 0x5
-#define _I2C0CON2_SCLPIN1_MASK 0x20
-#define _I2C0CON2_SCLPIN2_POSN 0x6
-#define _I2C0CON2_SCLPIN2_MASK 0x40
-#define _I2C0CON2_SCLPIN3_POSN 0x7
-#define _I2C0CON2_SCLPIN3_MASK 0x80
 #define _I2C0CON2_SHTM_POSN 0x8
 #define _I2C0CON2_SHTM_MASK 0xf00
-#define _I2C0CON2_SHTM0_POSN 0x8
-#define _I2C0CON2_SHTM0_MASK 0x100
-#define _I2C0CON2_SHTM1_POSN 0x9
-#define _I2C0CON2_SHTM1_MASK 0x200
-#define _I2C0CON2_SHTM2_POSN 0xa
-#define _I2C0CON2_SHTM2_MASK 0x400
-#define _I2C0CON2_SHTM3_POSN 0xb
-#define _I2C0CON2_SHTM3_MASK 0x800
 
 /* I2C0 Transmit Register */
 #define I2C0TX (*((volatile uint32_t *)&_I2C0TX_))
@@ -2676,26 +2528,6 @@ typedef union
     uint32_t SPI0CON1reg;
     struct
     {
-        uint8_t SCLKPIN0 : 1;
-        uint8_t SCLKPIN1 : 1;
-        uint8_t SCLKPIN2 : 1;
-        uint8_t SCLKPIN3 : 1;
-        uint8_t SDOPIN0 : 1;
-        uint8_t SDOPIN1 : 1;
-        uint8_t SDOPIN2 : 1;
-        uint8_t SDOPIN3 : 1;
-        uint8_t SDIPIN0 : 1;
-        uint8_t SDIPIN1 : 1;
-        uint8_t SDIPIN2 : 1;
-        uint8_t SDIPIN3 : 1;
-        uint8_t SSPIN0 : 1;
-        uint8_t SSPIN1 : 1;
-        uint8_t SSPIN2 : 1;
-        uint8_t SSPIN3 : 1;
-        uint32_t : 16;
-    };
-    struct
-    {
         uint32_t SCLKPIN : 4;
         uint32_t SDOPIN : 4;
         uint32_t SDIPIN : 4;
@@ -2707,44 +2539,12 @@ typedef union
 
 #define _SPI0CON1_SCLKPIN_POSN 0x0
 #define _SPI0CON1_SCLKPIN_MASK 0xf
-#define _SPI0CON1_SCLKPIN0_POSN 0x0
-#define _SPI0CON1_SCLKPIN0_MASK 0x1
-#define _SPI0CON1_SCLKPIN1_POSN 0x1
-#define _SPI0CON1_SCLKPIN1_MASK 0x2
-#define _SPI0CON1_SCLKPIN2_POSN 0x2
-#define _SPI0CON1_SCLKPIN2_MASK 0x4
-#define _SPI0CON1_SCLKPIN3_POSN 0x3
-#define _SPI0CON1_SCLKPIN3_MASK 0x8
 #define _SPI0CON1_SDOPIN_POSN 0x4
 #define _SPI0CON1_SDOPIN_MASK 0xf0
-#define _SPI0CON1_SDOPIN0_POSN 0x4
-#define _SPI0CON1_SDOPIN0_MASK 0x10
-#define _SPI0CON1_SDOPIN1_POSN 0x5
-#define _SPI0CON1_SDOPIN1_MASK 0x20
-#define _SPI0CON1_SDOPIN2_POSN 0x6
-#define _SPI0CON1_SDOPIN2_MASK 0x40
-#define _SPI0CON1_SDOPIN3_POSN 0x7
-#define _SPI0CON1_SDOPIN3_MASK 0x80
 #define _SPI0CON1_SDIPIN_POSN 0x8
 #define _SPI0CON1_SDIPIN_MASK 0xf00
-#define _SPI0CON1_SDIPIN0_POSN 0x8
-#define _SPI0CON1_SDIPIN0_MASK 0x100
-#define _SPI0CON1_SDIPIN1_POSN 0x9
-#define _SPI0CON1_SDIPIN1_MASK 0x200
-#define _SPI0CON1_SDIPIN2_POSN 0xa
-#define _SPI0CON1_SDIPIN2_MASK 0x400
-#define _SPI0CON1_SDIPIN3_POSN 0xb
-#define _SPI0CON1_SDIPIN3_MASK 0x800
 #define _SPI0CON1_SSPIN_POSN 0xc
 #define _SPI0CON1_SSPIN_MASK 0xf000
-#define _SPI0CON1_SSPIN0_POSN 0xc
-#define _SPI0CON1_SSPIN0_MASK 0x1000
-#define _SPI0CON1_SSPIN1_POSN 0xd
-#define _SPI0CON1_SSPIN1_MASK 0x2000
-#define _SPI0CON1_SSPIN2_POSN 0xe
-#define _SPI0CON1_SSPIN2_MASK 0x4000
-#define _SPI0CON1_SSPIN3_POSN 0xf
-#define _SPI0CON1_SSPIN3_MASK 0x8000
 
 /* SPI0 Transmit Register */
 #define SPI0TX (*((volatile uint32_t *)&_SPI0TX_))
@@ -2796,15 +2596,6 @@ typedef union
     {
         uint8_t TRIG0EN : 1;
         uint8_t EDGE : 1;
-        uint8_t TRIGPIN0 : 1;
-        uint8_t TRIGPIN1 : 1;
-        uint8_t TRIGPIN2 : 1;
-        uint8_t TRIGPIN3 : 1;
-        uint32_t : 26;
-    };
-    struct
-    {
-        uint8_t : 2;
         uint8_t TRIGPIN : 4;
         uint32_t : 26;
     };
@@ -2817,14 +2608,6 @@ typedef union
 #define _EXT0CON_EDGE_MASK 0x2
 #define _EXT0CON_TRIGPIN_POSN 0x2
 #define _EXT0CON_TRIGPIN_MASK 0x3c
-#define _EXT0CON_TRIGPIN0_POSN 0x2
-#define _EXT0CON_TRIGPIN0_MASK 0x4
-#define _EXT0CON_TRIGPIN1_POSN 0x3
-#define _EXT0CON_TRIGPIN1_MASK 0x8
-#define _EXT0CON_TRIGPIN2_POSN 0x4
-#define _EXT0CON_TRIGPIN2_MASK 0x10
-#define _EXT0CON_TRIGPIN3_POSN 0x5
-#define _EXT0CON_TRIGPIN3_MASK 0x20
 
 /* External Interrupt1 Config Register */
 #define EXT1CON (*((volatile uint32_t *)&_EXT1CON_))
@@ -2837,15 +2620,6 @@ typedef union
     {
         uint8_t TRIG1EN : 1;
         uint8_t EDGE : 1;
-        uint8_t TRIGPIN0 : 1;
-        uint8_t TRIGPIN1 : 1;
-        uint8_t TRIGPIN2 : 1;
-        uint8_t TRIGPIN3 : 1;
-        uint32_t : 26;
-    };
-    struct
-    {
-        uint8_t : 2;
         uint8_t TRIGPIN : 4;
         uint32_t : 26;
     };
@@ -2858,14 +2632,6 @@ typedef union
 #define _EXT1CON_EDGE_MASK 0x2
 #define _EXT1CON_TRIGPIN_POSN 0x2
 #define _EXT1CON_TRIGPIN_MASK 0x3c
-#define _EXT1CON_TRIGPIN0_POSN 0x2
-#define _EXT1CON_TRIGPIN0_MASK 0x4
-#define _EXT1CON_TRIGPIN1_POSN 0x3
-#define _EXT1CON_TRIGPIN1_MASK 0x8
-#define _EXT1CON_TRIGPIN2_POSN 0x4
-#define _EXT1CON_TRIGPIN2_MASK 0x10
-#define _EXT1CON_TRIGPIN3_POSN 0x5
-#define _EXT1CON_TRIGPIN3_MASK 0x20
 
 /* External Interrupt2 Config Register */
 #define EXT2CON (*((volatile uint32_t *)&_EXT2CON_))
@@ -2878,15 +2644,6 @@ typedef union
     {
         uint8_t TRIG2EN : 1;
         uint8_t EDGE : 1;
-        uint8_t TRIGPIN0 : 1;
-        uint8_t TRIGPIN1 : 1;
-        uint8_t TRIGPIN2 : 1;
-        uint8_t TRIGPIN3 : 1;
-        uint32_t : 26;
-    };
-    struct
-    {
-        uint8_t : 2;
         uint8_t TRIGPIN : 4;
         uint32_t : 26;
     };
@@ -2899,14 +2656,6 @@ typedef union
 #define _EXT2CON_EDGE_MASK 0x2
 #define _EXT2CON_TRIGPIN_POSN 0x2
 #define _EXT2CON_TRIGPIN_MASK 0x3c
-#define _EXT2CON_TRIGPIN0_POSN 0x2
-#define _EXT2CON_TRIGPIN0_MASK 0x4
-#define _EXT2CON_TRIGPIN1_POSN 0x3
-#define _EXT2CON_TRIGPIN1_MASK 0x8
-#define _EXT2CON_TRIGPIN2_POSN 0x4
-#define _EXT2CON_TRIGPIN2_MASK 0x10
-#define _EXT2CON_TRIGPIN3_POSN 0x5
-#define _EXT2CON_TRIGPIN3_MASK 0x20
 
 /* External Interrupt3 Config Register */
 #define EXT3CON (*((volatile uint32_t *)&_EXT3CON_))
@@ -2919,15 +2668,6 @@ typedef union
     {
         uint8_t TRIG3EN : 1;
         uint8_t EDGE : 1;
-        uint8_t TRIGPIN0 : 1;
-        uint8_t TRIGPIN1 : 1;
-        uint8_t TRIGPIN2 : 1;
-        uint8_t TRIGPIN3 : 1;
-        uint32_t : 26;
-    };
-    struct
-    {
-        uint8_t : 2;
         uint8_t TRIGPIN : 4;
         uint32_t : 26;
     };
@@ -2940,14 +2680,6 @@ typedef union
 #define _EXT3CON_EDGE_MASK 0x2
 #define _EXT3CON_TRIGPIN_POSN 0x2
 #define _EXT3CON_TRIGPIN_MASK 0x3c
-#define _EXT3CON_TRIGPIN0_POSN 0x2
-#define _EXT3CON_TRIGPIN0_MASK 0x4
-#define _EXT3CON_TRIGPIN1_POSN 0x3
-#define _EXT3CON_TRIGPIN1_MASK 0x8
-#define _EXT3CON_TRIGPIN2_POSN 0x4
-#define _EXT3CON_TRIGPIN2_MASK 0x10
-#define _EXT3CON_TRIGPIN3_POSN 0x5
-#define _EXT3CON_TRIGPIN3_MASK 0x20
 
 /*************************************************************/
 /* PWM Registers */
@@ -2962,15 +2694,6 @@ typedef union
     struct
     {
         uint32_t PWM0PR : 12;
-        uint8_t PWM0PIN0 : 1;
-        uint8_t PWM0PIN1 : 1;
-        uint8_t PWM0PIN2 : 1;
-        uint8_t PWM0PIN3 : 1;
-        uint32_t : 16;
-    };
-    struct
-    {
-        uint32_t : 12;
         uint8_t PWM0PIN : 4;
         uint32_t : 16;
     };
@@ -2981,14 +2704,6 @@ typedef union
 #define _PWM0CON_PWM0PR_MASK 0xfff
 #define _PWM0CON_PWM0PIN_POSN 0xc
 #define _PWM0CON_PWM0PIN_MASK 0xf000
-#define _PWM0CON_PWM0PIN0_POSN 0xc
-#define _PWM0CON_PWM0PIN0_MASK 0x1000
-#define _PWM0CON_PWM0PIN1_POSN 0xd
-#define _PWM0CON_PWM0PIN1_MASK 0x2000
-#define _PWM0CON_PWM0PIN2_POSN 0xe
-#define _PWM0CON_PWM0PIN2_MASK 0x4000
-#define _PWM0CON_PWM0PIN3_POSN 0xf
-#define _PWM0CON_PWM0PIN3_MASK 0x8000
 
 /* PWM0 Duty Cycle Register */
 #define PWM0DC (*((volatile uint32_t *)&_PWM0DC_))
@@ -3018,15 +2733,6 @@ typedef union
     struct
     {
         uint32_t PWM1PR : 12;
-        uint8_t PWM1PIN0 : 1;
-        uint8_t PWM1PIN1 : 1;
-        uint8_t PWM1PIN2 : 1;
-        uint8_t PWM1PIN3 : 1;
-        uint32_t : 16;
-    };
-    struct
-    {
-        uint32_t : 12;
         uint8_t PWM1PIN : 4;
         uint32_t : 16;
     };
@@ -3037,14 +2743,6 @@ typedef union
 #define _PWM1CON_PWM1PR_MASK 0xfff
 #define _PWM1CON_PWM1PIN_POSN 0xc
 #define _PWM1CON_PWM1PIN_MASK 0xf000
-#define _PWM1CON_PWM1PIN0_POSN 0xc
-#define _PWM1CON_PWM1PIN0_MASK 0x1000
-#define _PWM1CON_PWM1PIN1_POSN 0xd
-#define _PWM1CON_PWM1PIN1_MASK 0x2000
-#define _PWM1CON_PWM1PIN2_POSN 0xe
-#define _PWM1CON_PWM1PIN2_MASK 0x4000
-#define _PWM1CON_PWM1PIN3_POSN 0xf
-#define _PWM1CON_PWM1PIN3_MASK 0x8000
 
 /* PWM1 Duty Cycle Register */
 #define PWM1DC (*((volatile uint32_t *)&_PWM1DC_))
@@ -3074,15 +2772,6 @@ typedef union
     struct
     {
         uint32_t PWM2PR : 12;
-        uint8_t PWM2PIN0 : 1;
-        uint8_t PWM2PIN1 : 1;
-        uint8_t PWM2PIN2 : 1;
-        uint8_t PWM2PIN3 : 1;
-        uint32_t : 16;
-    };
-    struct
-    {
-        uint32_t : 12;
         uint8_t PWM2PIN : 4;
         uint32_t : 16;
     };
@@ -3093,14 +2782,6 @@ typedef union
 #define _PWM2CON_PWM2PR_MASK 0xfff
 #define _PWM2CON_PWM2PIN_POSN 0xc
 #define _PWM2CON_PWM2PIN_MASK 0xf000
-#define _PWM2CON_PWM2PIN0_POSN 0xc
-#define _PWM2CON_PWM2PIN0_MASK 0x1000
-#define _PWM2CON_PWM2PIN1_POSN 0xd
-#define _PWM2CON_PWM2PIN1_MASK 0x2000
-#define _PWM2CON_PWM2PIN2_POSN 0xe
-#define _PWM2CON_PWM2PIN2_MASK 0x4000
-#define _PWM2CON_PWM2PIN3_POSN 0xf
-#define _PWM2CON_PWM2PIN3_MASK 0x8000
 
 /* PWM2 Duty Cycle Register */
 #define PWM2DC (*((volatile uint32_t *)&_PWM2DC_))
@@ -3130,15 +2811,6 @@ typedef union
     struct
     {
         uint32_t PWM3PR : 12;
-        uint8_t PWM3PIN0 : 1;
-        uint8_t PWM3PIN1 : 1;
-        uint8_t PWM3PIN2 : 1;
-        uint8_t PWM3PIN3 : 1;
-        uint32_t : 16;
-    };
-    struct
-    {
-        uint32_t : 12;
         uint8_t PWM3PIN : 4;
         uint32_t : 16;
     };
@@ -3149,14 +2821,6 @@ typedef union
 #define _PWM3CON_PWM3PR_MASK 0xfff
 #define _PWM3CON_PWM3PIN_POSN 0xc
 #define _PWM3CON_PWM3PIN_MASK 0xf000
-#define _PWM3CON_PWM3PIN0_POSN 0xc
-#define _PWM3CON_PWM3PIN0_MASK 0x1000
-#define _PWM3CON_PWM3PIN1_POSN 0xd
-#define _PWM3CON_PWM3PIN1_MASK 0x2000
-#define _PWM3CON_PWM3PIN2_POSN 0xe
-#define _PWM3CON_PWM3PIN2_MASK 0x4000
-#define _PWM3CON_PWM3PIN3_POSN 0xf
-#define _PWM3CON_PWM3PIN3_MASK 0x8000
 
 /* PWM3 Duty Cycle Register */
 #define PWM3DC (*((volatile uint32_t *)&_PWM3DC_))
@@ -3186,15 +2850,6 @@ typedef union
     struct
     {
         uint32_t PWM4PR : 12;
-        uint8_t PWM4PIN0 : 1;
-        uint8_t PWM4PIN1 : 1;
-        uint8_t PWM4PIN2 : 1;
-        uint8_t PWM4PIN3 : 1;
-        uint32_t : 16;
-    };
-    struct
-    {
-        uint32_t : 12;
         uint8_t PWM4PIN : 4;
         uint32_t : 16;
     };
@@ -3205,14 +2860,6 @@ typedef union
 #define _PWM4CON_PWM4PR_MASK 0xfff
 #define _PWM4CON_PWM4PIN_POSN 0xc
 #define _PWM4CON_PWM4PIN_MASK 0xf000
-#define _PWM4CON_PWM4PIN0_POSN 0xc
-#define _PWM4CON_PWM4PIN0_MASK 0x1000
-#define _PWM4CON_PWM4PIN1_POSN 0xd
-#define _PWM4CON_PWM4PIN1_MASK 0x2000
-#define _PWM4CON_PWM4PIN2_POSN 0xe
-#define _PWM4CON_PWM4PIN2_MASK 0x4000
-#define _PWM4CON_PWM4PIN3_POSN 0xf
-#define _PWM4CON_PWM4PIN3_MASK 0x8000
 
 /* PWM4 Duty Cycle Register */
 #define PWM4DC (*((volatile uint32_t *)&_PWM4DC_))
@@ -3242,15 +2889,6 @@ typedef union
     struct
     {
         uint32_t PWM5PR : 12;
-        uint8_t PWM5PIN0 : 1;
-        uint8_t PWM5PIN1 : 1;
-        uint8_t PWM5PIN2 : 1;
-        uint8_t PWM5PIN3 : 1;
-        uint32_t : 16;
-    };
-    struct
-    {
-        uint32_t : 12;
         uint8_t PWM5PIN : 4;
         uint32_t : 16;
     };
@@ -3261,14 +2899,6 @@ typedef union
 #define _PWM5CON_PWM5PR_MASK 0xfff
 #define _PWM5CON_PWM5PIN_POSN 0xc
 #define _PWM5CON_PWM5PIN_MASK 0xf000
-#define _PWM5CON_PWM5PIN0_POSN 0xc
-#define _PWM5CON_PWM5PIN0_MASK 0x1000
-#define _PWM5CON_PWM5PIN1_POSN 0xd
-#define _PWM5CON_PWM5PIN1_MASK 0x2000
-#define _PWM5CON_PWM5PIN2_POSN 0xe
-#define _PWM5CON_PWM5PIN2_MASK 0x4000
-#define _PWM5CON_PWM5PIN3_POSN 0xf
-#define _PWM5CON_PWM5PIN3_MASK 0x8000
 
 /* PWM5 Duty Cycle Register */
 #define PWM5DC (*((volatile uint32_t *)&_PWM5DC_))
@@ -3293,14 +2923,6 @@ typedef union
 #define _PWMCON_PWMPR_MASK 0xfff
 #define _PWMCON_PWMPIN_POSN 0xc
 #define _PWMCON_PWMPIN_MASK 0xf000
-#define _PWMCON_PWMPIN0_POSN 0xc
-#define _PWMCON_PWMPIN0_MASK 0x1000
-#define _PWMCON_PWMPIN1_POSN 0xd
-#define _PWMCON_PWMPIN1_MASK 0x2000
-#define _PWMCON_PWMPIN2_POSN 0xe
-#define _PWMCON_PWMPIN2_MASK 0x4000
-#define _PWMCON_PWMPIN3_POSN 0xf
-#define _PWMCON_PWMPIN3_MASK 0x8000
 
 #define _PWMDC_PWMDTYCYC_POSN 0x0
 #define _PWMDC_PWMDTYCYC_MASK 0xfff

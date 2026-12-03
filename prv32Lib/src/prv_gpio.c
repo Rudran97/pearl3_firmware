@@ -149,12 +149,16 @@ void GPIO_SetAlternateOutputPin(const GPIO_ALTOUT_t alternate_function, uint8_t 
 
     ALTOUTEN |= (1 << alternate_function);
 
-    /* PWM, UART, SPI configures:
+    /* PWM, UART configures:
     *  - GPIO_Init
     *  - ALTOUTxCON
-    * 
+    *
     *  I2C configures:
     *  - ALTOUTACON
+    *
+    *  SPI configures:
+    *  - GPIO_Init
+    *  - ALTOUTBCON
     */
 
     switch (alternate_function)

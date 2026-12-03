@@ -90,7 +90,21 @@ void delayms(uint32_t delayamt)
     }
 }
 
-void INT6_handler(void)
+/**
+ * @brief Default (weak) SysTick handler implementation. Application can override this
+ *        function to customize SysTick behavior.
+ *
+ */
+__attribute__((weak)) void systick_handler(void)
 {
     _sys_ticks++;
+}
+
+/**
+ * @brief Default (weak) Timer0B interrupt handler implementation.
+ *
+ */
+__attribute__((weak)) void INT6_handler(void)
+{
+    systick_handler();
 }

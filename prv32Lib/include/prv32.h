@@ -19,14 +19,14 @@
 #define DELAY1us_const 4
 #define I2C_TOT 24
 #define I2C_SHTM 1
-#define TIMERms_const 23999
+#define TIMERms_const ((SYSCLK / (IOCLKDIV * 1000)) - 1)
 #elif PRV_FAMILY == PRVX3
 #define SYSCLK 64000000
 #define IOCLKDIV 1
 #define DELAY1us_const 11
 #define I2C_TOT 63
 #define I2C_SHTM 3
-#define TIMERms_const 63999
+#define TIMERms_const ((SYSCLK / (IOCLKDIV * 1000)) - 1)
 #else
 #error "prv32.h: Unsupported device"
 #endif

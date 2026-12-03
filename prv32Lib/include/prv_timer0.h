@@ -37,4 +37,11 @@ void delay(uint32_t delayamt);
  */
 void delayms(uint32_t delayamt);
 
+/**
+ * @brief Default (weak) SysTick handler implementation. Application can override this
+ *        function to customize SysTick behavior.
+ *
+ */
+void systick_handler(void);
+
 #endif /* _PRV_TIMER0_H_ */
